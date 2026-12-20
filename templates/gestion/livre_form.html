@@ -1,0 +1,29 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}{{ titre_page }}{% endblock %}
+{% block titre_page %}{{ titre_page }}{% endblock %}
+{% block gestion %}
+<div class="fiche">
+<form method="post" enctype="multipart/form-data" class="formulaire" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerte alerte-error" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% include "includes/champ.html" with champ=form.titre %}
+  <div class="grille-2">{% include "includes/champ.html" with champ=form.auteur %}{% include "includes/champ.html" with champ=form.categorie %}</div>
+  {% include "includes/champ.html" with champ=form.description %}
+  <div class="grille-2">{% include "includes/champ.html" with champ=form.couverture %}{% include "includes/champ.html" with champ=form.fichier_pdf %}</div>
+  <div class="grille-2">
+    {% include "includes/champ.html" with champ=form.statut %}
+    <div data-bloc-prix class="groupe{% if form.prix.errors %} groupe-erreur{% endif %}">
+      <label for="{{ form.prix.id_for_label }}">Prix (FCFA)</label>
+      <div class="prix-saisie" data-pas="500">
+        <button type="button" class="pas" data-sens="-" aria-label="Diminuer de 500">&minus;</button>
+        {{ form.prix }}
+        <button type="button" class="pas" data-sens="+" aria-label="Augmenter de 500">+</button>
+        <span class="unite">FCFA</span>
+      </div>
+      {% if form.prix.errors %}<p class="erreur">{{ form.prix.errors.0 }}</p>{% else %}<div class="aide">Saisissez le montant librement ; +/- ajuste de 500.</div>{% endif %}
+    </div>
+  </div>
+  <div class="actions"><button class="btn btn-primaire" type="submit">Enregistrer</button>
+    <a class="btn btn-contour" href="{% if livre %}{% url 'gestion:livre_detail' livre.pk %}{% else %}{% url 'gestion:livres' %}{% endif %}">Annuler</a></div>
+</form></div>
+{% endblock %}

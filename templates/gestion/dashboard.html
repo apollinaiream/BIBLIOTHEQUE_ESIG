@@ -1,0 +1,43 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block titre_page %}Tableau de bord{% endblock %}
+{% block actions_haut %}<a class="btn btn-primaire btn-petit" href="{% url 'gestion:livre_creer' %}"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un livre</a>{% endblock %}
+{% block gestion %}
+<div class="cartes-stats">
+  <div class="stat"><span class="ico-rond"><svg class="ico"><use href="#i-users"/></svg></span><div><div class="valeur">{{ nb_utilisateurs }}</div><div class="etiquette">Utilisateurs</div><div class="detail-stat">{{ nb_actifs }} actif{{ nb_actifs|pluralize }} · {{ nb_attente }} en attente</div></div></div>
+  <div class="stat"><span class="ico-rond"><svg class="ico"><use href="#i-book"/></svg></span><div><div class="valeur">{{ nb_livres }}</div><div class="etiquette">Livres</div><div class="detail-stat">{{ nb_gratuits }} gratuit{{ nb_gratuits|pluralize }}</div></div></div>
+  <div class="stat"><span class="ico-rond"><svg class="ico"><use href="#i-star"/></svg></span><div><div class="valeur">{{ nb_premium }}</div><div class="etiquette">Livres Premium</div><div class="detail-stat">{{ pct_premium }} % du catalogue</div></div></div>
+  <div class="stat"><span class="ico-rond"><svg class="ico"><use href="#i-plus"/></svg></span><div><div class="valeur">{{ nouveaux_7 }}</div><div class="etiquette">Nouveaux comptes (7 j)</div><div class="detail-stat">{{ nouveaux_30 }} sur 30 jours</div></div></div>
+  <div class="stat"><span class="ico-rond"><svg class="ico"><use href="#i-card"/></svg></span><div><div class="valeur">{{ nb_transactions }}</div><div class="etiquette">Achats validés</div><div class="detail-stat">{{ nb_categories }} catégorie{{ nb_categories|pluralize }}</div></div></div>
+  <div class="stat accent"><span class="ico-rond"><svg class="ico"><use href="#i-coin"/></svg></span><div><div class="valeur">{{ revenu_total|floatformat:"0g" }}</div><div class="etiquette">FCFA encaissés (simulation)</div></div></div>
+</div>
+
+<div class="grille-panneaux">
+  <section class="panneau"><h2>Inscriptions · 14 derniers jours</h2>
+    <div class="barres" role="img" aria-label="Inscriptions par jour">
+      {% for b in graph_inscriptions %}<div class="barre{% if not b.valeur %} zero{% endif %}" title="{{ b.label }} : {{ b.valeur }}">{% if b.valeur %}<b>{{ b.valeur }}</b>{% endif %}<i style="--h:{{ b.pct }}%"></i><span>{{ b.label }}</span></div>{% endfor %}
+    </div></section>
+  <section class="panneau"><h2>Revenus · 14 derniers jours</h2>
+    <div class="barres" role="img" aria-label="Revenus par jour">
+      {% for b in graph_revenus %}<div class="barre{% if not b.valeur %} zero{% endif %}" title="{{ b.label }} : {{ b.valeur }} FCFA"><i style="--h:{{ b.pct }}%"></i><span>{{ b.label }}</span></div>{% endfor %}
+    </div></section>
+</div>
+
+<div class="grille-panneaux">
+  <section class="panneau"><h2>Gratuits / Premium</h2>
+    <div class="donut-bloc"><div class="donut" style="--p:{{ pct_premium }}"><div><span>{{ pct_premium }} %<small>Premium</small></span></div></div>
+      <div class="legende"><span style="--c:var(--b600)">{{ nb_premium }} Premium</span><span style="--c:var(--b100);">{{ nb_gratuits }} Gratuit{{ nb_gratuits|pluralize }}</span></div></div></section>
+  <section class="panneau"><h2>Livres par catégorie</h2>
+    {% for c in par_categorie %}<div class="hbarre"><div class="hbarre-t"><span>{{ c.nom }}</span><strong>{{ c.n }}</strong></div><div class="hbarre-f"><i style="--w:{{ c.pct }}%"></i></div></div>
+    {% empty %}<p class="muted">Aucune catégorie.</p>{% endfor %}</section>
+</div>
+
+<div class="grille-panneaux">
+  <section class="panneau"><h2>Livres les plus achetés</h2>
+    <ul class="liste-simple">{% for l in top_livres %}<li><span>{{ l.titre }}</span><strong>{{ l.ventes }} achat{{ l.ventes|pluralize }}</strong></li>{% empty %}<li class="muted">Aucun achat pour le moment.</li>{% endfor %}</ul></section>
+  <section class="panneau"><h2>Derniers inscrits <a class="petit" href="{% url 'gestion:utilisateurs' %}">Tout voir</a></h2>
+    <ul class="liste-simple">{% for u in derniers_utilisateurs %}<li><a href="{% url 'gestion:utilisateur_detail' u.pk %}">{{ u.get_full_name|default:u.username }}</a><span class="muted petit">{{ u.date_joined|date:"d/m/Y" }}</span></li>{% endfor %}</ul></section>
+  <section class="panneau"><h2>Derniers achats <a class="petit" href="{% url 'gestion:transactions' %}">Tout voir</a></h2>
+    <ul class="liste-simple">{% for t in dernieres_transactions %}<li><span>{{ t.livre.titre }}<br><small class="muted">{{ t.utilisateur.username }}</small></span><strong>{{ t.montant|floatformat:"0g" }} F</strong></li>{% empty %}<li class="muted">Aucun achat.</li>{% endfor %}</ul></section>
+</div>
+{% endblock %}

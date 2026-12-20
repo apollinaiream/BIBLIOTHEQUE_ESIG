@@ -1,0 +1,15 @@
+{% autoescape off %}Bonjour {{ user.first_name|default:user.get_username }},
+
+Vous avez demandé la réinitialisation du mot de passe de votre compte sur la bibliothèque virtuelle d'{{ NOM_SITE }}.
+
+Ouvrez ce lien pour choisir un nouveau mot de passe :
+
+{{ lien }}
+
+Nom d'utilisateur : {{ user.get_username }}
+
+Ce lien est valable {{ validite }} et ne peut servir qu'une seule fois.
+Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.
+
+{{ NOM_SITE }}
+{% endautoescape %}

@@ -1,0 +1,11 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Transactions{% endblock %}
+{% block titre_page %}Transactions{% endblock %}
+{% block gestion %}
+<form class="filtres" method="get" role="search"><input type="search" name="q" value="{{ q }}" placeholder="Utilisateur, livre, téléphone…" aria-label="Rechercher"><button class="btn btn-primaire btn-petit" type="submit">Rechercher</button></form>
+<p class="muted">Total validé (selon la recherche) : <strong>{{ total|floatformat:"0g" }} FCFA</strong> · paiements simulés, lecture seule.</p>
+{% if page_obj.object_list %}<div class="tableau-conteneur"><table class="tableau">
+  <thead><tr><th>Date</th><th>Utilisateur</th><th>Livre</th><th>Opérateur</th><th class="num">Montant</th><th>Statut</th></tr></thead>
+  <tbody>{% for t in page_obj %}<tr><td class="petit">{{ t.date_creation|date:"d/m/Y H:i" }}</td><td><a href="{% url 'gestion:utilisateur_detail' t.utilisateur_id %}">{{ t.utilisateur.username }}</a></td><td>{{ t.livre.titre }}</td><td>{{ t.get_operateur_display }}</td><td class="num">{{ t.montant|floatformat:"0g" }} FCFA</td><td>{{ t.get_statut_display }}</td></tr>{% endfor %}</tbody></table></div>
+{% include "includes/pagination.html" %}{% else %}<div class="vide"><p>Aucune transaction.</p></div>{% endif %}
+{% endblock %}

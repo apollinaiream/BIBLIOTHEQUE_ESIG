@@ -1,0 +1,11 @@
+{% extends "base_auth.html" %}
+{% block titre %}Lien invalide{% endblock %}
+{% block auth_contenu %}
+<div class="centre">
+  <div class="icone-etat ko"><svg class="ico"><use href="#i-alert"/></svg></div>
+  <h1>Lien invalide</h1>
+  <p class="muted">Ce lien est incorrect, expiré ou déjà utilisé. Si votre compte est déjà actif, connectez-vous.</p>
+  <a class="btn btn-primaire btn-bloc" href="{% url 'bibliotheque:activation_renvoi' %}" style="margin-bottom:.6rem">Recevoir un nouveau lien</a>
+  <a class="btn btn-secondaire btn-bloc" href="{% url 'login' %}">Se connecter</a>
+</div>
+{% endblock %}

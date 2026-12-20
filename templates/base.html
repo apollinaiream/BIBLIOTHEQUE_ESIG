@@ -1,0 +1,62 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a4291">
+  <title>{% block titre %}Bibliothèque virtuelle{% endblock %} | ESIG Global Success</title>
+  <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+{% include "includes/icones.html" %}
+{% block entete %}
+<header class="entete">
+  <div class="conteneur entete-contenu">
+    <a class="marque" href="{% url 'bibliotheque:accueil' %}">
+      <img class="logo" src="{% static 'images/logo_esig.png' %}" alt="ESIG Global Success" width="50" height="52">
+      <span class="marque-texte"><strong>Bibliothèque virtuelle</strong><small>ESIG Global Success</small></span>
+    </a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">
+    <label for="menu-toggle" class="menu-burger" aria-hidden="true"><span></span></label>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="{% url 'bibliotheque:accueil' %}"{% if request.resolver_match.url_name == 'accueil' %} aria-current="page"{% endif %}>Catalogue</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'bibliotheque:transactions' %}"{% if request.resolver_match.url_name == 'transactions' %} aria-current="page"{% endif %}>Mes achats</a>
+        {% if user.is_staff %}<a href="{% url 'gestion:dashboard' %}">Gestion</a>{% endif %}
+        <span class="nav-utilisateur"><span class="avatar" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>{{ user.first_name|default:user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="form-en-ligne">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-contour btn-petit" data-sans-chargement>Déconnexion</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Connexion</a>
+        <a class="btn btn-primaire btn-petit" href="{% url 'bibliotheque:inscription' %}">Inscription</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+{% endblock %}
+
+{% include "includes/toasts.html" %}
+
+<main>{% block content %}{% endblock %}</main>
+
+{% block pied %}
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <span class="pied-logo"><img src="{% static 'images/logo_esig.png' %}" alt="ESIG Global Success" width="48" height="50" loading="lazy"></span>
+      <div><strong>ESIG Global Success</strong><small>École Supérieure d'Informatique et de Gestion</small></div>
+    </div>
+    <nav aria-label="Liens du pied de page">
+      <a href="{% url 'bibliotheque:accueil' %}">Catalogue</a>
+      {% if user.is_authenticated %}<a href="{% url 'bibliotheque:transactions' %}">Mes achats</a>{% else %}<a href="{% url 'login' %}">Connexion</a><a href="{% url 'bibliotheque:inscription' %}">Inscription</a>{% endif %}
+    </nav>
+  </div>
+  <div class="pied-bas"><div class="conteneur">&copy; {% now "Y" %} ESIG Global Success &middot; <em>Vestigatio Excellentiae</em></div></div>
+</footer>
+{% endblock %}
+</body>
+</html>

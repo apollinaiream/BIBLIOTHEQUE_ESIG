@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+{% block corps %}
+<h1 style="margin:0 0 14px;font-size:22px;color:#112766;">Bonjour {{ utilisateur.first_name|default:utilisateur.username }},</h1>
+<p style="margin:0 0 14px;">Merci de votre inscription à la <strong>bibliothèque virtuelle d'{{ NOM_SITE }}</strong>. Pour confirmer votre adresse e-mail et activer votre compte, cliquez sur le bouton ci-dessous :</p>
+<p style="text-align:center;margin:26px 0;"><a href="{{ lien }}" style="background:#2a4291;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 30px;border-radius:8px;display:inline-block;">Activer mon compte</a></p>
+<p style="margin:0 0 6px;font-size:13px;color:#5a6582;">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :</p>
+<p style="margin:0 0 14px;font-size:12px;word-break:break-all;"><a href="{{ lien }}" style="color:#2f56c8;">{{ lien }}</a></p>
+{% endblock %}
+{% block pied %}Ce lien est personnel, valable {{ validite_jours }} jour(s) et ne peut servir qu'une seule fois. Si vous n'êtes pas à l'origine de cette inscription, ignorez simplement ce message.{% endblock %}

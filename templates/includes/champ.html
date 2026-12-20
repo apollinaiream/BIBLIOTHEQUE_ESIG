@@ -1,0 +1,18 @@
+<div class="groupe{% if champ.errors %} groupe-erreur{% endif %}">
+  {% if champ.field.widget.input_type == 'checkbox' %}
+    <label class="case">{{ champ }} {{ champ.label }}</label>
+  {% else %}
+  <label for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+  {% if champ.field.widget.input_type == 'password' %}
+    <div class="champ-mdp">
+      {{ champ }}
+      <button type="button" class="btn-oeil" aria-pressed="false" aria-label="Afficher le mot de passe">
+        <svg class="ico ico-voir" aria-hidden="true"><use href="#i-eye"/></svg>
+        <svg class="ico ico-cache" aria-hidden="true"><use href="#i-eye-off"/></svg>
+      </button>
+    </div>
+  {% else %}{{ champ }}{% endif %}
+  {% endif %}
+  {% if champ.help_text and not champ.errors %}<div class="aide">{{ champ.help_text }}</div>{% endif %}
+  {% if champ.errors %}<p class="erreur">{{ champ.errors.0 }}</p>{% endif %}
+</div>

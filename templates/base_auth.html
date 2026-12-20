@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block entete %}{% endblock %}
+{% block pied %}{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <aside class="auth-visuel">
+    <a class="pastille" href="{% url 'bibliotheque:accueil' %}"><img src="{% static 'images/logo_esig.png' %}" alt="ESIG Global Success"></a>
+    <h2>Bibliothèque virtuelle</h2>
+    <p>École Supérieure d'Informatique et de Gestion. Lisez, apprenez, progressez.</p>
+  </aside>
+  <div class="auth-zone">
+    <div class="auth-carte">
+      <a href="{% url 'bibliotheque:accueil' %}" class="auth-logo-mobile"><img src="{% static 'images/logo_esig.png' %}" alt="ESIG Global Success"></a>
+      {% block auth_contenu %}{% endblock %}
+    </div>
+    <p class="auth-retour"><a href="{% url 'bibliotheque:accueil' %}">&larr; Retour au catalogue</a></p>
+  </div>
+</div>
+{% endblock %}

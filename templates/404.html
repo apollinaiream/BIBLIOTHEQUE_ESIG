@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}Page introuvable{% endblock %}
+{% block content %}
+<section class="conteneur page-erreur">
+  <p class="code-erreur">404</p>
+  <h1>Page introuvable</h1>
+  <p>Cette adresse n'existe pas ou le livre a été retiré du catalogue.</p>
+  <p><a class="btn btn-primaire" href="{% url 'bibliotheque:accueil' %}">Retour au catalogue</a></p>
+</section>
+{% endblock %}

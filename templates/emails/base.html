@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ NOM_SITE }}</title></head>
+<body style="margin:0;padding:0;background:#f4f7fd;font-family:Arial,Helvetica,sans-serif;color:#1a2442;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fd;padding:24px 12px;"><tr><td align="center">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dde4f3;">
+    <tr><td align="center" style="background:#1b3585;padding:22px 20px 18px;">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:#ffffff;border-radius:50%;width:104px;height:104px;">
+        <img src="cid:logo_esig" alt="ESIG Global Success" height="84" style="height:84px;width:auto;display:block;margin:0 auto;">
+      </td></tr></table>
+      <div style="color:#ffffff;font-size:18px;font-weight:bold;margin-top:12px;">{{ NOM_SITE }}</div>
+      <div style="color:#c9d8fb;font-size:12px;margin-top:2px;">{{ SOUS_TITRE }}</div>
+    </td></tr>
+    <tr><td style="padding:30px 32px 10px;font-size:15px;line-height:1.6;">{% block corps %}{% endblock %}</td></tr>
+    <tr><td style="padding:10px 32px 28px;font-size:12px;color:#5a6582;line-height:1.5;">{% block pied %}{% endblock %}</td></tr>
+    <tr><td align="center" style="background:#f4f7ff;border-top:1px solid #dde4f3;padding:14px;font-size:11px;color:#5a6582;">
+      &copy; {% now "Y" %} {{ NOM_SITE }} &middot; Vestigatio Excellentiae
+    </td></tr>
+  </table>
+</td></tr></table>
+</body></html>

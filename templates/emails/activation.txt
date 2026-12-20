@@ -1,0 +1,14 @@
+{% autoescape off %}Bonjour {{ utilisateur.first_name|default:utilisateur.username }},
+
+Merci de votre inscription à la bibliothèque virtuelle d'{{ NOM_SITE }}.
+
+Pour confirmer votre adresse e-mail et activer votre compte, ouvrez ce lien :
+
+{{ lien }}
+
+Ce lien est personnel, valable {{ validite_jours }} jour(s) et ne peut servir qu'une seule fois.
+Si vous n'êtes pas à l'origine de cette inscription, ignorez simplement ce message.
+
+{{ NOM_SITE }}
+{{ SOUS_TITRE }}
+{% endautoescape %}

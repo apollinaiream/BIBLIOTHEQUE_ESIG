@@ -1,0 +1,24 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Utilisateurs{% endblock %}
+{% block titre_page %}Utilisateurs{% endblock %}
+{% block gestion %}
+<form class="filtres" method="get" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Nom, e-mail, identifiant…" aria-label="Rechercher">
+  <select name="etat" aria-label="État"><option value="">Tous les états</option><option value="actif" {% if etat == 'actif' %}selected{% endif %}>Actifs</option><option value="attente" {% if etat == 'attente' %}selected{% endif %}>En attente d'activation</option></select>
+  <select name="role" aria-label="Rôle"><option value="">Tous les rôles</option><option value="admin" {% if role == 'admin' %}selected{% endif %}>Administrateurs</option><option value="lecteur" {% if role == 'lecteur' %}selected{% endif %}>Lecteurs</option></select>
+  <button class="btn btn-primaire btn-petit" type="submit">Filtrer</button>
+</form>
+{% if page_obj.object_list %}
+<div class="tableau-conteneur"><table class="tableau">
+  <thead><tr><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>État</th><th class="num">Achats</th><th>Inscrit le</th><th></th></tr></thead>
+  <tbody>{% for u in page_obj %}<tr>
+    <td><strong>{{ u.get_full_name|default:u.username }}</strong><br><span class="muted petit">@{{ u.username }}</span></td>
+    <td>{{ u.email }}</td>
+    <td>{% if u.is_superuser %}<span class="badge badge-admin">SUPER-ADMIN</span>{% elif u.is_staff %}<span class="badge badge-admin">ADMIN</span>{% else %}Lecteur{% endif %}</td>
+    <td>{% if u.is_active %}<span class="badge badge-actif">ACTIF</span>{% else %}<span class="badge badge-inactif">EN ATTENTE</span>{% endif %}</td>
+    <td class="num">{{ u.nb_achats }}</td><td class="petit muted">{{ u.date_joined|date:"d/m/Y" }}</td>
+    <td><div class="actions-ligne"><a class="btn btn-secondaire btn-petit" href="{% url 'gestion:utilisateur_detail' u.pk %}">Voir</a></div></td>
+  </tr>{% endfor %}</tbody></table></div>
+{% include "includes/pagination.html" %}
+{% else %}<div class="vide"><p>Aucun utilisateur ne correspond.</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base_auth.html" %}
+{% block titre %}Compte activé{% endblock %}
+{% block auth_contenu %}
+<div class="centre">
+  <div class="icone-etat ok"><svg class="ico"><use href="#i-check"/></svg></div>
+  <h1>Compte activé</h1>
+  <p class="muted">Votre adresse e-mail est confirmée. Vous pouvez vous connecter et commencer à lire.</p>
+  <a class="btn btn-primaire btn-bloc" href="{% url 'login' %}">Se connecter</a>
+</div>
+{% endblock %}

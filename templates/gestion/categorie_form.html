@@ -1,0 +1,6 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Modifier la catégorie{% endblock %}
+{% block titre_page %}Modifier la catégorie{% endblock %}
+{% block gestion %}<div class="fiche"><form method="post" class="formulaire" novalidate>{% csrf_token %}
+  {% include "includes/champ.html" with champ=form.nom %}{% include "includes/champ.html" with champ=form.description %}
+  <div class="actions"><button class="btn btn-primaire" type="submit">Enregistrer</button><a class="btn btn-contour" href="{% url 'gestion:categories' %}">Annuler</a></div></form></div>{% endblock %}

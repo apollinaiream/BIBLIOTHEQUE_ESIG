@@ -1,0 +1,25 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}{{ livre.titre }}{% endblock %}
+{% block titre_page %}Détails du livre{% endblock %}
+{% block actions_haut %}<a class="btn btn-contour btn-petit" href="{% url 'gestion:livres' %}">&larr; Liste</a>{% endblock %}
+{% block gestion %}
+<div class="fiche detail" style="max-width:none;grid-template-columns:minmax(160px,240px) 1fr">
+  <div class="detail-couverture">{% if livre.couverture %}<img src="{{ livre.couverture.url }}" alt="Couverture">{% else %}<span class="couverture-vide">{{ livre.titre|slice:":1" }}</span>{% endif %}</div>
+  <div>
+    <div class="carte-meta">{% if livre.est_premium %}<span class="badge badge-premium">PREMIUM</span>{% else %}<span class="badge badge-gratuit">GRATUIT</span>{% endif %}<span class="categorie">{{ livre.categorie.nom }}</span></div>
+    <h2 style="font-size:1.5rem">{{ livre.titre }}</h2><p class="muted">par {{ livre.auteur }}</p>
+    <p>{{ livre.description|linebreaksbr }}</p>
+    <dl class="liste-definition">
+      <dt>Prix</dt><dd>{% if livre.est_premium %}<strong>{{ livre.prix|floatformat:"0g" }} FCFA</strong>{% else %}Gratuit{% endif %}</dd>
+      <dt>Achats validés</dt><dd>{{ nb_ventes }}</dd><dt>Revenus</dt><dd>{{ revenu|floatformat:"0g" }} FCFA</dd>
+      <dt>Publié le</dt><dd>{{ livre.date_publication|date:"d/m/Y à H:i" }}</dd>
+      <dt>Fichier PDF</dt><dd>{% if livre.fichier_pdf %}<a href="{% url 'bibliotheque:fichier_prive' livre.fichier_pdf.name %}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% endif %}</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn btn-primaire" href="{% url 'gestion:livre_modifier' livre.pk %}"><svg class="ico"><use href="#i-edit"/></svg>Modifier</a>
+      <a class="btn btn-contour" href="{% url 'bibliotheque:detail' livre.pk %}">Voir côté public</a>
+      <a class="btn btn-danger-contour" href="{% url 'gestion:livre_supprimer' livre.pk %}" data-confirmer data-nom="{{ livre.titre }}" data-type="ce livre" data-avert="Le PDF et la couverture seront aussi supprimés."><svg class="ico"><use href="#i-trash"/></svg>Supprimer</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

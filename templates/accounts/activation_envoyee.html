@@ -1,0 +1,18 @@
+{% extends "base_auth.html" %}
+{% block titre %}Vérifiez vos e-mails{% endblock %}
+{% block auth_contenu %}
+<div class="centre">
+{% if envoi.ok %}
+  <div class="icone-etat"><svg class="ico"><use href="#i-mail"/></svg></div>
+  <h1>Vérifiez votre boîte e-mail</h1>
+  <p class="muted">Un lien de confirmation a été envoyé{% if envoi.email %} à <strong>{{ envoi.email }}</strong>{% endif %}. Cliquez dessus pour activer votre compte. Pensez à regarder les courriers indésirables.</p>
+  {% if not EMAIL_REEL %}<p class="petit muted">Mode développement : l'e-mail s'affiche dans le terminal du serveur.</p>{% endif %}
+{% else %}
+  <div class="icone-etat ko"><svg class="ico"><use href="#i-alert"/></svg></div>
+  <h1>E-mail non envoyé</h1>
+  <p class="muted">Votre compte est créé mais l'e-mail de confirmation n'a pas pu partir. Vous pouvez demander un nouvel envoi.</p>
+  <a class="btn btn-primaire btn-bloc" href="{% url 'bibliotheque:activation_renvoi' %}" style="margin-bottom:.6rem">Renvoyer l'e-mail</a>
+{% endif %}
+  <a class="btn btn-secondaire btn-bloc" href="{% url 'login' %}">Aller à la connexion</a>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Catégories{% endblock %}
+{% block titre_page %}Catégories{% endblock %}
+{% block gestion %}
+<div class="grille-panneaux">
+  <section class="panneau"><h2>Nouvelle catégorie</h2>
+    <form method="post" class="formulaire" novalidate>{% csrf_token %}
+      {% include "includes/champ.html" with champ=form.nom %}{% include "includes/champ.html" with champ=form.description %}
+      <button class="btn btn-primaire" type="submit"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</button></form></section>
+  <section class="panneau" style="padding:0"><div class="tableau-conteneur" style="border:0;box-shadow:none"><table class="tableau">
+    <thead><tr><th>Nom</th><th class="num">Livres</th><th></th></tr></thead>
+    <tbody>{% for c in categories %}<tr><td><strong>{{ c.nom }}</strong><br><span class="muted petit">{{ c.description|truncatechars:60 }}</span></td><td class="num">{{ c.n }}</td>
+      <td><div class="actions-ligne"><a class="btn btn-contour btn-petit" href="{% url 'gestion:categorie_modifier' c.pk %}">Modifier</a>
+      <a class="btn btn-danger-contour btn-petit" href="{% url 'gestion:categorie_supprimer' c.pk %}" data-confirmer data-nom="{{ c.nom }}" data-type="cette catégorie">Supprimer</a></div></td></tr>
+    {% empty %}<tr><td colspan="3" class="muted">Aucune catégorie.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

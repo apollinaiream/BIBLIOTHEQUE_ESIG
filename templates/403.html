@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}Accès refusé{% endblock %}
+{% block content %}
+<section class="conteneur page-erreur">
+  <p class="code-erreur">403</p>
+  <h1>Accès refusé</h1>
+  <p>Vous n'avez pas l'autorisation d'ouvrir cette page ou ce document.</p>
+  <p><a class="btn btn-primaire" href="{% url 'bibliotheque:accueil' %}">Retour au catalogue</a></p>
+</section>
+{% endblock %}

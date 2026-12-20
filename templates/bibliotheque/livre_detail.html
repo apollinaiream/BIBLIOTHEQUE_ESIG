@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}{{ livre.titre }}{% endblock %}
+{% block content %}
+<section class="conteneur section detail">
+  <div class="detail-couverture">
+    {% if livre.couverture %}
+      <img src="{{ livre.couverture.url }}" alt="Couverture de {{ livre.titre }}">
+    {% else %}
+      <span class="couverture-vide">{{ livre.titre|slice:":1" }}</span>
+    {% endif %}
+  </div>
+  <div class="detail-infos">
+    <p class="petit"><a href="{% url 'bibliotheque:accueil' %}">&larr; Retour au catalogue</a></p>
+    <div class="carte-meta">
+      {% if livre.est_premium %}<span class="badge badge-premium">PREMIUM</span>{% else %}<span class="badge badge-gratuit">GRATUIT</span>{% endif %}
+      <span class="categorie">{{ livre.categorie.nom }}</span>
+    </div>
+    <h1>{{ livre.titre }}</h1>
+    <p class="carte-auteur">par {{ livre.auteur }}</p>
+    <p class="detail-description">{{ livre.description|linebreaksbr }}</p>
+    <p class="muted">Publié le {{ livre.date_publication|date:"d F Y" }}</p>
+
+    {% if livre.est_premium %}<p class="prix prix-grand">{{ livre.prix|floatformat:"0g" }} FCFA</p>{% endif %}
+
+    <div class="actions">
+      {% if acces %}
+        <a class="btn btn-primaire" href="{% url 'bibliotheque:lire' livre.pk %}">Lire le livre</a>
+      {% elif livre.est_premium %}
+        <a class="btn btn-primaire" href="{% url 'bibliotheque:paiement' livre.pk %}">Acheter pour {{ livre.prix|floatformat:"0g" }} FCFA</a>
+      {% else %}
+        <a class="btn btn-primaire" href="{% url 'bibliotheque:lire' livre.pk %}">Lire le livre</a>
+      {% endif %}
+    </div>
+    {% if not user.is_authenticated %}
+      <p class="muted">Connexion requise pour lire : vous serez invité à vous connecter ou à créer un compte.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block entete %}{% endblock %}
+{% block pied %}{% endblock %}
+{% block content %}
+{% with nom=request.resolver_match.url_name %}
+<div class="shell">
+  <aside class="lateral" id="lateral">
+    <a class="lateral-marque" href="{% url 'gestion:dashboard' %}">
+      <span class="lateral-logo"><img src="{% static 'images/logo_esig.png' %}" alt="ESIG Global Success"></span>
+      <span><strong>ESIG Global Success</strong><small>Espace administrateur</small></span>
+    </a>
+    <nav aria-label="Menu de gestion">
+      <a class="lien" href="{% url 'gestion:dashboard' %}" {% if nom == 'dashboard' %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-grid"/></svg>Tableau de bord</a>
+      <span class="titre-groupe">Catalogue</span>
+      <a class="lien" href="{% url 'gestion:livres' %}" {% if 'livre' in nom and nom != 'prix' %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-book"/></svg>Livres</a>
+      <a class="lien" href="{% url 'gestion:prix' %}" {% if nom == 'prix' %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-coin"/></svg>Prix Premium</a>
+      <a class="lien" href="{% url 'gestion:categories' %}" {% if 'categorie' in nom %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-tag"/></svg>Catégories</a>
+      <span class="titre-groupe">Communauté</span>
+      <a class="lien" href="{% url 'gestion:utilisateurs' %}" {% if 'utilisateur' in nom %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-users"/></svg>Utilisateurs</a>
+      <a class="lien" href="{% url 'gestion:transactions' %}" {% if nom == 'transactions' %}aria-current="page"{% endif %}><svg class="ico"><use href="#i-card"/></svg>Transactions</a>
+      <span class="titre-groupe">Liens</span>
+      <a class="lien" href="{% url 'bibliotheque:accueil' %}"><svg class="ico"><use href="#i-home"/></svg>Voir le site</a>
+      <a class="lien" href="{% url 'admin:index' %}"><svg class="ico"><use href="#i-lock"/></svg>Administration Django</a>
+    </nav>
+    <div class="lateral-bas">
+      Connecté : <strong>{{ user.get_full_name|default:user.username }}</strong>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+        <button type="submit" class="btn btn-contour btn-petit" data-sans-chargement><svg class="ico"><use href="#i-out"/></svg>Déconnexion</button></form>
+    </div>
+  </aside>
+  <div class="fond-lateral"></div>
+  <div class="contenu-gestion">
+    <div class="barre-haut">
+      <div style="display:flex;align-items:center;gap:.8rem">
+        <button type="button" class="btn-lateral" aria-label="Menu" aria-expanded="false" aria-controls="lateral"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <h1>{% block titre_page %}Gestion{% endblock %}</h1>
+      </div>
+      <div>{% block actions_haut %}{% endblock %}</div>
+    </div>
+    <div class="page-gestion">{% block gestion %}{% endblock %}</div>
+  </div>
+</div>
+{% endwith %}
+
+<dialog id="dlg-confirm" class="modale" aria-labelledby="dlg-titre">
+  <form method="post" action="">
+    {% csrf_token %}
+    <div class="modale-corps">
+      <div class="icone-etat"><svg class="ico"><use href="#i-trash"/></svg></div>
+      <h2 id="dlg-titre">Confirmer la suppression</h2>
+      <p>Voulez-vous vraiment supprimer <span id="dlg-type">cet élément</span> ?</p>
+      <p class="nom-cible" id="dlg-nom"></p>
+      <p class="petit muted" id="dlg-avert"></p>
+    </div>
+    <div class="modale-pied">
+      <button type="button" class="btn btn-contour" data-fermer data-sans-chargement>Annuler</button>
+      <button type="submit" class="btn btn-danger">Supprimer</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

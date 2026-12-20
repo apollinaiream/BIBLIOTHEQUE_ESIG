@@ -1,0 +1,26 @@
+<article class="carte-livre">
+  <a class="carte-couverture" href="{% url 'bibliotheque:detail' livre.pk %}" tabindex="-1" aria-hidden="true">
+    {% if livre.couverture %}
+      <img src="{{ livre.couverture.url }}" alt="" loading="lazy">
+    {% else %}
+      <span class="couverture-vide">{{ livre.titre|slice:":1" }}</span>
+    {% endif %}
+  </a>
+  <div class="carte-corps">
+    <div class="carte-meta">
+      {% if livre.est_premium %}
+        <span class="badge badge-premium">PREMIUM</span>
+      {% else %}
+        <span class="badge badge-gratuit">GRATUIT</span>
+      {% endif %}
+      <span class="categorie">{{ livre.categorie.nom }}</span>
+    </div>
+    <h3 class="carte-titre"><a href="{% url 'bibliotheque:detail' livre.pk %}">{{ livre.titre }}</a></h3>
+    <p class="carte-auteur">{{ livre.auteur }}</p>
+    <p class="carte-description">{{ livre.description|truncatewords:22 }}</p>
+    <div class="carte-pied">
+      {% if livre.est_premium %}<span class="prix">{{ livre.prix|floatformat:"0g" }} FCFA</span>{% else %}<span></span>{% endif %}
+      <a class="btn btn-primaire btn-petit" href="{% url 'bibliotheque:lire' livre.pk %}">Lire le livre</a>
+    </div>
+  </div>
+</article>

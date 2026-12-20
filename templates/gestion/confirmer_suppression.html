@@ -1,0 +1,15 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Confirmer la suppression{% endblock %}
+{% block titre_page %}Confirmer la suppression{% endblock %}
+{% block gestion %}
+<div class="fiche centre" style="margin-inline:auto">
+  <div class="icone-etat ko"><svg class="ico"><use href="#i-trash"/></svg></div>
+  <h2>Supprimer {{ type }} ?</h2>
+  <p class="nom-cible">{{ objet }}</p>
+  {% if avertissement %}<p class="muted">{{ avertissement }}</p>{% endif %}
+  <form method="post" class="actions" style="justify-content:center">{% csrf_token %}
+    {% if retour_pk %}<a class="btn btn-contour" href="{% url retour retour_pk %}">Annuler</a>{% else %}<a class="btn btn-contour" href="{% url retour %}">Annuler</a>{% endif %}
+    <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+  </form>
+</div>
+{% endblock %}

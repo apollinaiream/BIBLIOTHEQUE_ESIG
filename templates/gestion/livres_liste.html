@@ -1,0 +1,36 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Livres{% endblock %}
+{% block titre_page %}Livres{% endblock %}
+{% block actions_haut %}<a class="btn btn-primaire btn-petit" href="{% url 'gestion:livre_creer' %}"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</a>{% endblock %}
+{% block gestion %}
+<form class="filtres" method="get" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Titre ou auteur…" aria-label="Rechercher">
+  <select name="statut" aria-label="Statut"><option value="">Tous les statuts</option>{% for v, l in statuts %}<option value="{{ v }}" {% if statut == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="categorie" aria-label="Catégorie"><option value="">Toutes les catégories</option>{% for c in categories %}<option value="{{ c.pk }}" {% if categorie == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nom }}</option>{% endfor %}</select>
+  <select name="tri" aria-label="Tri">
+    <option value="-date_publication" {% if tri == '-date_publication' %}selected{% endif %}>Plus récents</option>
+    <option value="titre" {% if tri == 'titre' %}selected{% endif %}>Titre A-Z</option>
+    <option value="-prix" {% if tri == '-prix' %}selected{% endif %}>Prix décroissant</option>
+    <option value="prix" {% if tri == 'prix' %}selected{% endif %}>Prix croissant</option>
+  </select>
+  <button class="btn btn-primaire btn-petit" type="submit">Filtrer</button>
+</form>
+{% if page_obj.object_list %}
+<div class="tableau-conteneur"><table class="tableau">
+  <thead><tr><th>Livre</th><th>Catégorie</th><th>Statut</th><th class="num">Prix</th><th>Publié</th><th></th></tr></thead>
+  <tbody>{% for l in page_obj %}
+    <tr>
+      <td><div class="cellule-livre">{% if l.couverture %}<img class="mini-couv" src="{{ l.couverture.url }}" alt="" loading="lazy">{% else %}<span class="mini-couv"></span>{% endif %}<div><strong>{{ l.titre }}</strong><span class="muted petit">{{ l.auteur }}</span></div></div></td>
+      <td>{{ l.categorie.nom }}</td>
+      <td>{% if l.est_premium %}<span class="badge badge-premium">PREMIUM</span>{% else %}<span class="badge badge-gratuit">GRATUIT</span>{% endif %}</td>
+      <td class="num">{% if l.est_premium %}{{ l.prix|floatformat:"0g" }} FCFA{% else %}-{% endif %}</td>
+      <td class="petit muted">{{ l.date_publication|date:"d/m/Y" }}</td>
+      <td><div class="actions-ligne">
+        <a class="btn btn-secondaire btn-petit" href="{% url 'gestion:livre_detail' l.pk %}">Détails</a>
+        <a class="btn btn-contour btn-petit" href="{% url 'gestion:livre_modifier' l.pk %}">Modifier</a>
+        <a class="btn btn-danger-contour btn-petit" href="{% url 'gestion:livre_supprimer' l.pk %}" data-confirmer data-nom="{{ l.titre }}" data-type="ce livre" data-avert="Le PDF et la couverture seront aussi supprimés.">Supprimer</a>
+      </div></td>
+    </tr>{% endfor %}</tbody></table></div>
+{% include "includes/pagination.html" %}
+{% else %}<div class="vide"><p>Aucun livre ne correspond.</p><a class="btn btn-primaire" href="{% url 'gestion:livre_creer' %}">Ajouter un livre</a></div>{% endif %}
+{% endblock %}

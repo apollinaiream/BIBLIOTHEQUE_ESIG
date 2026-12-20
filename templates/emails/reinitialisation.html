@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block corps %}
+<h1 style="margin:0 0 14px;font-size:22px;color:#112766;">Réinitialisation du mot de passe</h1>
+<p style="margin:0 0 14px;">Bonjour {{ user.first_name|default:user.get_username }}, vous avez demandé à changer le mot de passe de votre compte. Cliquez sur le bouton ci-dessous pour en choisir un nouveau :</p>
+<p style="text-align:center;margin:26px 0;"><a href="{{ lien }}" style="background:#2a4291;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 30px;border-radius:8px;display:inline-block;">Choisir un nouveau mot de passe</a></p>
+<p style="margin:0 0 6px;font-size:13px;color:#5a6582;">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :</p>
+<p style="margin:0 0 14px;font-size:12px;word-break:break-all;"><a href="{{ lien }}" style="color:#2f56c8;">{{ lien }}</a></p>
+<p style="margin:0 0 14px;font-size:13px;">Votre nom d'utilisateur : <strong>{{ user.get_username }}</strong></p>
+{% endblock %}
+{% block pied %}Ce lien est valable <strong>{{ validite }}</strong> et ne peut servir qu'<strong>une seule fois</strong>. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe actuel reste inchangé.{% endblock %}

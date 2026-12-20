@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titre %}Mes achats{% endblock %}
+{% block content %}
+<section class="conteneur section">
+  <h1>Mes achats</h1>
+  {% if transactions %}
+  <div class="tableau-conteneur">
+    <table class="tableau">
+      <thead>
+        <tr><th>Date</th><th>Livre</th><th>Opérateur</th><th>Montant</th><th>Référence</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr>
+          <td>{{ t.date_creation|date:"d/m/Y H:i" }}</td>
+          <td>{{ t.livre.titre }}</td>
+          <td>{{ t.get_operateur_display }}</td>
+          <td>{{ t.montant|floatformat:"0g" }} FCFA</td>
+          <td><a href="{% url 'bibliotheque:recu' t.reference %}">{{ t.reference_courte }}</a></td>
+          <td><a class="btn btn-primaire btn-petit" href="{% url 'bibliotheque:lire' t.livre.pk %}">Lire</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="vide">
+      <p>Vous n'avez encore acheté aucun livre Premium.</p>
+      <a class="btn btn-secondaire" href="{% url 'bibliotheque:accueil' %}">Parcourir le catalogue</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

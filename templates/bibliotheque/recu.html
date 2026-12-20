@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Reçu {{ transaction.reference_courte }}{% endblock %}
+{% block content %}
+<section class="conteneur section paiement">
+  <div class="paiement-carte">
+    <h1>Reçu de paiement (simulation)</h1>
+    <dl class="liste-definition">
+      <dt>Référence</dt><dd>{{ transaction.reference }}</dd>
+      <dt>Livre</dt><dd>{{ transaction.livre.titre }}</dd>
+      <dt>Montant</dt><dd>{{ transaction.montant|floatformat:"0g" }} FCFA</dd>
+      <dt>Opérateur</dt><dd>{{ transaction.get_operateur_display }}</dd>
+      <dt>Téléphone</dt><dd>{{ transaction.telephone }}</dd>
+      <dt>Statut</dt><dd>{{ transaction.get_statut_display }}</dd>
+      <dt>Date</dt><dd>{{ transaction.date_creation|date:"d/m/Y à H:i" }}</dd>
+    </dl>
+    <p><a class="btn btn-primaire" href="{% url 'bibliotheque:lire' transaction.livre.pk %}">Lire le livre</a></p>
+  </div>
+</section>
+{% endblock %}

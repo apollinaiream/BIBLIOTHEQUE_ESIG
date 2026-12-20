@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titre %}Catalogue{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="conteneur hero-contenu">
+   <div>
+    <h1>La bibliothèque virtuelle d'ESIG Global Success</h1>
+    <p class="hero-texte">Consultez le catalogue librement. Créez votre compte pour lire en ligne les
+      ouvrages gratuits et débloquer les ouvrages Premium.</p>
+    <form class="recherche formulaire" method="get" action="{% url 'bibliotheque:accueil' %}" role="search">
+      <div class="recherche-champ">
+        <label class="sr-only" for="{{ form.q.id_for_label }}">Recherche</label>
+        {{ form.q }}
+      </div>
+      <div class="recherche-champ">
+        <label class="sr-only" for="{{ form.categorie.id_for_label }}">Catégorie</label>
+        {{ form.categorie }}
+      </div>
+      <button type="submit" class="btn btn-primaire"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Rechercher</button>
+    </form>
+    {% if form.errors %}<p class="erreur erreur-claire">Filtre invalide : la catégorie demandée n'existe pas.</p>{% endif %}
+   </div>
+   <div class="hero-logo"><img src="{% static 'images/logo_esig.png' %}" alt="Logo ESIG Global Success"></div>
+  </div>
+</section>
+
+<section class="conteneur section" id="catalogue">
+  <div class="section-entete">
+    <h2>Catalogue des livres</h2>
+    <p class="muted">{{ page_obj.paginator.count }} livre{{ page_obj.paginator.count|pluralize }} trouvé{{ page_obj.paginator.count|pluralize }}</p>
+  </div>
+
+  {% if page_obj.object_list %}
+    <div class="grille-livres">
+      {% for livre in page_obj %}{% include "includes/carte_livre.html" %}{% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if querystring %}&amp;{{ querystring }}{% endif %}">Précédent</a>
+      {% endif %}
+      <span class="pagination-etat">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if querystring %}&amp;{{ querystring }}{% endif %}">Suivant</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  {% else %}
+    <div class="vide">
+      <p>Aucun livre ne correspond à votre recherche.</p>
+      <a class="btn btn-secondaire" href="{% url 'bibliotheque:accueil' %}">Afficher tout le catalogue</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="presentation">
+  <div class="conteneur presentation-grille">
+    <div class="atout"><span class="ico-rond"><svg class="ico"><use href="#i-book"/></svg></span><div>
+      <h2>Un catalogue ouvert à tous</h2>
+      <p>Parcourez les titres, les auteurs et les catégories sans compte.</p>
+    </div></div>
+    <div class="atout"><span class="ico-rond"><svg class="ico"><use href="#i-shield"/></svg></span><div>
+      <h2>Une lecture protégée</h2>
+      <p>Les PDF ne sont accessibles qu'aux membres connectés, directement dans le navigateur.</p>
+    </div></div>
+    <div class="atout"><span class="ico-rond"><svg class="ico"><use href="#i-star"/></svg></span><div>
+      <h2>Des ouvrages Premium</h2>
+      <p>Réglez un ouvrage une seule fois par Flooz ou TMoney : il reste débloqué sur votre compte.</p>
+    </div></div>
+  </div>
+</section>
+{% endblock %}

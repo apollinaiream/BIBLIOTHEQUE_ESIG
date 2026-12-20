@@ -1,0 +1,11 @@
+{% if messages %}
+<div class="toasts" aria-live="polite">
+  {% for message in messages %}
+  <div class="toast toast-{{ message.tags|default:'info' }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">
+    <svg class="ico ico-t" aria-hidden="true"><use href="#i-{% if message.tags == 'success' %}check{% elif message.tags == 'error' or message.tags == 'warning' %}alert{% else %}info{% endif %}"/></svg>
+    <p>{{ message }}</p>
+    <button type="button" class="toast-x" aria-label="Fermer">&times;</button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

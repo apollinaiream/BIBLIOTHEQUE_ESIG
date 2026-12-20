@@ -1,0 +1,12 @@
+{% extends "base_auth.html" %}
+{% block titre %}Renvoyer l'activation{% endblock %}
+{% block auth_contenu %}
+<h1>Renvoyer l'e-mail</h1>
+<p class="muted">Saisissez l'adresse utilisée à l'inscription.</p>
+<form method="post" class="formulaire" novalidate>
+  {% csrf_token %}
+  {% include "includes/champ.html" with champ=form.email %}
+  <button type="submit" class="btn btn-primaire btn-bloc">Renvoyer</button>
+</form>
+<p class="auth-lien"><a href="{% url 'login' %}">Retour à la connexion</a></p>
+{% endblock %}

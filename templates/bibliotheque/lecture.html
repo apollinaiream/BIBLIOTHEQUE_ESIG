@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Lecture : {{ livre.titre }}{% endblock %}
+{% block content %}
+<section class="conteneur section">
+  <div class="lecture-entete">
+    <div>
+      <a href="{% url 'bibliotheque:detail' livre.pk %}">&larr; Fiche du livre</a>
+      <h1 class="lecture-titre">{{ livre.titre }}</h1>
+      <p class="carte-auteur">{{ livre.auteur }}</p>
+    </div>
+    <a class="btn btn-secondaire btn-petit" href="{% url 'bibliotheque:pdf' livre.pk %}" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+  </div>
+  <iframe class="lecteur" src="{% url 'bibliotheque:pdf' livre.pk %}" title="Lecture de {{ livre.titre }}"></iframe>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}{{ cible.username }}{% endblock %}
+{% block titre_page %}Compte utilisateur{% endblock %}
+{% block actions_haut %}<a class="btn btn-contour btn-petit" href="{% url 'gestion:utilisateurs' %}">&larr; Liste</a>{% endblock %}
+{% block gestion %}
+<div class="fiche" style="max-width:none">
+  <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem">
+    <span class="avatar" style="width:56px;height:56px;font-size:1.4rem">{{ cible.first_name|default:cible.username|slice:":1"|upper }}</span>
+    <div><h2 style="margin:0">{{ cible.get_full_name|default:cible.username }}</h2>
+      <span class="muted">@{{ cible.username }}</span>
+      {% if cible.is_superuser %}<span class="badge badge-admin">SUPER-ADMIN</span>{% elif cible.is_staff %}<span class="badge badge-admin">ADMIN</span>{% endif %}
+      {% if cible.is_active %}<span class="badge badge-actif">ACTIF</span>{% else %}<span class="badge badge-inactif">EN ATTENTE</span>{% endif %}</div>
+  </div>
+  <dl class="liste-definition">
+    <dt>E-mail</dt><dd>{{ cible.email }}</dd>
+    <dt>Inscrit le</dt><dd>{{ cible.date_joined|date:"d/m/Y à H:i" }}</dd>
+    <dt>Dernière connexion</dt><dd>{{ cible.last_login|date:"d/m/Y à H:i"|default:"Jamais" }}</dd>
+  </dl>
+  <div class="actions">
+    {% if not cible.is_staff or user.is_superuser %}
+      <a class="btn btn-primaire" href="{% url 'gestion:utilisateur_modifier' cible.pk %}"><svg class="ico"><use href="#i-edit"/></svg>Modifier</a>
+      {% if cible.is_active %}<form method="post" action="{% url 'gestion:utilisateur_reinitialiser' cible.pk %}">{% csrf_token %}<button class="btn btn-contour" type="submit"><svg class="ico"><use href="#i-mail"/></svg>Envoyer un lien de réinitialisation</button></form>{% endif %}
+    {% endif %}
+    {% if suppression_possible %}
+      <a class="btn btn-danger-contour" href="{% url 'gestion:utilisateur_supprimer' cible.pk %}" data-confirmer data-nom="{{ cible.get_full_name|default:cible.username }} ({{ cible.email }})" data-type="ce compte" data-avert="Le compte et ses informations seront supprimés définitivement."><svg class="ico"><use href="#i-trash"/></svg>Supprimer</a>
+    {% endif %}
+  </div>
+  {% if not suppression_possible %}<div class="alerte alerte-warning" style="margin-top:1rem"><strong>Suppression indisponible :</strong> {{ raison }}</div>{% endif %}
+</div>
+<section class="panneau"><h2>Derniers achats</h2>
+  <ul class="liste-simple">{% for t in transactions %}<li><span>{{ t.livre.titre }}<br><small class="muted">{{ t.date_creation|date:"d/m/Y H:i" }} · {{ t.get_operateur_display }}</small></span><strong>{{ t.montant|floatformat:"0g" }} FCFA</strong></li>{% empty %}<li class="muted">Aucun achat.</li>{% endfor %}</ul></section>
+{% endblock %}

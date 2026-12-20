@@ -1,0 +1,25 @@
+{% extends "gestion/base_gestion.html" %}
+{% load l10n %}
+{% block titre %}Prix Premium{% endblock %}
+{% block titre_page %}Prix des livres Premium{% endblock %}
+{% block gestion %}
+<div class="alerte alerte-info">Saisissez librement le prix de chaque livre puis cliquez sur <strong>Enregistrer</strong>. Les boutons +/- sont un simple raccourci (500 FCFA).</div>
+<form class="filtres" method="get" role="search"><input type="search" name="q" value="{{ q }}" placeholder="Rechercher un livre Premium…" aria-label="Rechercher"><button class="btn btn-primaire btn-petit" type="submit">Rechercher</button></form>
+{% if page_obj.object_list %}
+<div class="tableau-conteneur">
+  {% for l in page_obj %}
+  <form class="ligne-prix" method="post" action="{% url 'gestion:livre_prix' l.pk %}" novalidate>
+    {% csrf_token %}<input type="hidden" name="suite" value="{{ request.get_full_path }}">
+    <div class="cellule-livre">{% if l.couverture %}<img class="mini-couv" src="{{ l.couverture.url }}" alt="" loading="lazy">{% else %}<span class="mini-couv"></span>{% endif %}<div><strong>{{ l.titre }}</strong><span class="muted petit">{{ l.auteur }} · {{ l.categorie.nom }}</span></div></div>
+    <div class="prix-saisie" data-pas="500">
+      <button type="button" class="pas" data-sens="-" aria-label="Diminuer de 500">&minus;</button>
+      <input type="text" name="prix" value="{{ l.prix|unlocalize }}" inputmode="numeric" autocomplete="off" aria-label="Prix de {{ l.titre }} en FCFA">
+      <button type="button" class="pas" data-sens="+" aria-label="Augmenter de 500">+</button>
+      <span class="unite">FCFA</span>
+    </div>
+    <button type="submit" class="btn btn-primaire btn-petit">Enregistrer</button>
+  </form>{% endfor %}
+</div>
+{% include "includes/pagination.html" %}
+{% else %}<div class="vide"><p>Aucun livre Premium.</p></div>{% endif %}
+{% endblock %}

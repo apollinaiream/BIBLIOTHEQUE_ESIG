@@ -1,0 +1,17 @@
+{% extends "base_auth.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block auth_contenu %}
+<h1>Connexion</h1>
+<p class="muted">Accédez à votre espace de lecture.</p>
+<form method="post" class="formulaire" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerte alerte-error" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% include "includes/champ.html" with champ=form.username %}
+  {% include "includes/champ.html" with champ=form.password %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn-primaire btn-bloc">Se connecter</button>
+</form>
+<p class="auth-lien"><a href="{% url 'password_reset' %}">Mot de passe oublié ?</a></p>
+<p class="auth-lien">Pas encore de compte ? <a href="{% url 'bibliotheque:inscription' %}">S'inscrire</a></p>
+<p class="auth-lien petit muted">Inscrit mais sans e-mail d'activation ? <a href="{% url 'bibliotheque:activation_renvoi' %}">Renvoyer l'e-mail</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% autoescape off %}Bienvenue, {{ utilisateur.first_name|default:utilisateur.username }} !
+
+Votre compte est maintenant activé. Vous pouvez parcourir le catalogue, lire en ligne les ouvrages gratuits et débloquer les ouvrages Premium.
+
+Nom d'utilisateur : {{ utilisateur.username }}
+Accéder à la bibliothèque : {{ lien }}
+
+{{ NOM_SITE }}
+{{ SOUS_TITRE }}
+{% endautoescape %}

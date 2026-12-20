@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block corps %}
+<h1 style="margin:0 0 14px;font-size:22px;color:#112766;">Bienvenue, {{ utilisateur.first_name|default:utilisateur.username }} !</h1>
+<p style="margin:0 0 14px;">Votre compte est maintenant <strong>activé</strong>. Vous pouvez dès à présent parcourir le catalogue, lire en ligne les ouvrages gratuits et débloquer les ouvrages Premium.</p>
+<p style="margin:0 0 14px;">Votre nom d'utilisateur : <strong>{{ utilisateur.username }}</strong></p>
+<p style="text-align:center;margin:26px 0;"><a href="{{ lien }}" style="background:#2a4291;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 30px;border-radius:8px;display:inline-block;">Accéder à la bibliothèque</a></p>
+{% endblock %}
+{% block pied %}Vous recevez ce message car un compte a été créé avec cette adresse sur la bibliothèque d'{{ NOM_SITE }}.{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}Paiement{% endblock %}
+{% block content %}
+<section class="conteneur section paiement">
+  <div class="paiement-carte">
+    <h1>Débloquer ce livre</h1>
+    <div class="paiement-resume">
+      <p class="carte-titre">{{ livre.titre }}</p>
+      <p class="carte-auteur">{{ livre.auteur }}</p>
+      <p class="prix prix-grand">{{ livre.prix|floatformat:"0g" }} FCFA</p>
+    </div>
+
+    <div class="alerte alerte-warning">
+      <strong>Simulation académique.</strong> Aucun argent réel n'est prélevé et aucun opérateur n'est contacté.
+    </div>
+
+    <form method="post" class="formulaire" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alerte alerte-error">{{ form.non_field_errors }}</div>{% endif %}
+
+      <fieldset class="groupe{% if form.operateur.errors %} groupe-erreur{% endif %}">
+        <legend>{{ form.operateur.label }}</legend>
+        <div class="choix-operateurs">
+          {% for radio in form.operateur %}
+            <label class="choix" for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+        {% for erreur in form.operateur.errors %}<p class="erreur">{{ erreur }}</p>{% endfor %}
+      </fieldset>
+
+      {% include "includes/champ.html" with champ=form.telephone %}
+
+      <button type="submit" class="btn btn-primaire btn-bloc">Payer {{ livre.prix|floatformat:"0g" }} FCFA (simulation)</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

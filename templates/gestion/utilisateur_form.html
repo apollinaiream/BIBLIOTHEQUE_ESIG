@@ -1,0 +1,12 @@
+{% extends "gestion/base_gestion.html" %}
+{% block titre %}Modifier {{ cible.username }}{% endblock %}
+{% block titre_page %}Modifier le compte{% endblock %}
+{% block gestion %}<div class="fiche"><p class="muted">Identifiant : <strong>@{{ cible.username }}</strong> (non modifiable). Le mot de passe n'est jamais visible ni modifiable ici.</p>
+<form method="post" class="formulaire" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerte alerte-error" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  <div class="grille-2">{% include "includes/champ.html" with champ=form.first_name %}{% include "includes/champ.html" with champ=form.last_name %}</div>
+  {% include "includes/champ.html" with champ=form.email %}
+  {% include "includes/champ.html" with champ=form.is_active %}
+  {% if user.is_superuser %}{% include "includes/champ.html" with champ=form.is_staff %}{% endif %}
+  <div class="actions"><button class="btn btn-primaire" type="submit">Enregistrer</button><a class="btn btn-contour" href="{% url 'gestion:utilisateur_detail' cible.pk %}">Annuler</a></div>
+</form></div>{% endblock %}

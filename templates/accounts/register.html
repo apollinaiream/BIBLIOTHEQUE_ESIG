@@ -1,0 +1,20 @@
+{% extends "base_auth.html" %}
+{% block titre %}Inscription{% endblock %}
+{% block auth_contenu %}
+<h1>Créer un compte</h1>
+<p class="muted">Un e-mail de confirmation vous sera envoyé.</p>
+<form method="post" class="formulaire" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerte alerte-error" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  <div class="grille-2">
+    {% include "includes/champ.html" with champ=form.first_name %}
+    {% include "includes/champ.html" with champ=form.last_name %}
+  </div>
+  {% include "includes/champ.html" with champ=form.email %}
+  {% include "includes/champ.html" with champ=form.username %}
+  {% include "includes/champ.html" with champ=form.password1 %}
+  {% include "includes/champ.html" with champ=form.password2 %}
+  <button type="submit" class="btn btn-primaire btn-bloc">S'inscrire</button>
+</form>
+<p class="auth-lien">Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a></p>
+{% endblock %}
