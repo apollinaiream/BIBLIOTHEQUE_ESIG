@@ -19,9 +19,7 @@ Site : http://127.0.0.1:8000/ - Administration : http://127.0.0.1:8000/admin/
 Comptes de démonstration (créés par `charger_demo`) :
 
 | Rôle | Identifiant | Mot de passe |
-|---|---|---|
-| Administrateur | `admin` | `Admin@esig2026` |
-| Lecteur | `etudiant` | `Etudiant@2026` |
+Comptes de démonstration : voir la commande `charger_demo` (usage local uniquement, ne jamais utiliser en production).
 
 Sans données de démonstration : `python manage.py createsuperuser`.
 
